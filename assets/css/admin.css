@@ -1,0 +1,93 @@
+/* Meu Ecommerce — Admin CSS */
+.mec-admin-wrap { max-width: 1200px; }
+.mec-admin-layout {
+    display: grid;
+    grid-template-columns: 1fr 280px;
+    gap: 32px;
+    margin-top: 24px;
+}
+.mec-field {
+    margin-bottom: 20px;
+}
+.mec-field label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 6px;
+    font-size: 13px;
+}
+.mec-field input[type="text"],
+.mec-field input[type="number"] {
+    width: 100%;
+    max-width: 480px;
+}
+.mec-field-hint {
+    font-size: 12px;
+    color: #666;
+    margin-top: 4px;
+}
+.mec-gallery-preview {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 10px;
+    min-height: 60px;
+}
+.mec-gallery-thumb {
+    position: relative;
+    width: 80px;
+    height: 80px;
+    border-radius: 6px;
+    overflow: hidden;
+    border: 2px solid #ddd;
+}
+.mec-gallery-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.mec-remove-img {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    width: 20px;
+    height: 20px;
+    background: rgba(0,0,0,0.7);
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 14px;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.mec-pricing-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+}
+.mec-pricing-row input {
+    width: 90px !important;
+}
+.mec-tier-min, .mec-tier-max, .mec-tier-price { max-width: 90px; }
+.mec-remove-tier { color: #c00 !important; }
+.mec-actions { display: flex; gap: 12px; align-items: center; margin-top: 24px; }
+.mec-product-list-admin {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.mec-product-list-admin li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid #eee;
+    font-size: 13px;
+    gap: 8px;
+}
+.mec-product-list-admin li span { flex: 1; }
+.mec-product-list-admin li div { display: flex; gap: 10px; flex-shrink: 0; }

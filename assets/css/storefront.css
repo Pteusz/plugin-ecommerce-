@@ -1,0 +1,405 @@
+/* ============================================
+   Meu Ecommerce — Storefront CSS
+   Paleta: #0A0A0A base / #FF6F00 destaque
+   ============================================ */
+
+:root {
+  --mec-bg:        #0A0A0A;
+  --mec-surface:   #141414;
+  --mec-surface2:  #1E1E1E;
+  --mec-border:    #2A2A2A;
+  --mec-accent:    #FF6F00;
+  --mec-accent-l:  #FF9A3C;
+  --mec-accent-d:  #7A3500;
+  --mec-text:      #F0EDE8;
+  --mec-muted:     #888780;
+  --mec-success:   #1D9E75;
+  --mec-danger:    #E24B4A;
+  --mec-radius:    12px;
+  --mec-radius-sm: 6px;
+  --mec-transition: 0.18s ease;
+}
+
+/* ---- Vitrine ---- */
+.mec-vitrine {
+  display: grid;
+  gap: 24px;
+  padding: 32px 0;
+}
+.mec-vitrine.mec-cols-2 { grid-template-columns: repeat(2, 1fr); }
+.mec-vitrine.mec-cols-3 { grid-template-columns: repeat(3, 1fr); }
+.mec-vitrine.mec-cols-4 { grid-template-columns: repeat(4, 1fr); }
+
+@media (max-width: 900px) {
+  .mec-vitrine.mec-cols-3,
+  .mec-vitrine.mec-cols-4 { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 560px) {
+  .mec-vitrine { grid-template-columns: 1fr !important; }
+}
+
+/* ---- Card de produto ---- */
+.mec-product-card {
+  background: var(--mec-surface);
+  border: 1px solid var(--mec-border);
+  border-radius: var(--mec-radius);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: border-color var(--mec-transition), transform var(--mec-transition);
+}
+.mec-product-card:hover {
+  border-color: var(--mec-accent-d);
+  transform: translateY(-2px);
+}
+
+/* ---- Galeria ---- */
+.mec-product-gallery {
+  position: relative;
+  aspect-ratio: 4/3;
+  background: var(--mec-surface2);
+  overflow: hidden;
+}
+.mec-gallery-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.mec-gallery-img.active { opacity: 1; }
+
+.mec-no-image {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 48px;
+  font-weight: 700;
+  color: var(--mec-muted);
+  background: var(--mec-surface2);
+}
+
+.mec-gallery-dots {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 6px;
+}
+.mec-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.3);
+  cursor: pointer;
+  transition: background var(--mec-transition);
+}
+.mec-dot.active { background: var(--mec-accent); }
+
+/* ---- Info do produto ---- */
+.mec-product-info {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+}
+
+.mec-product-name {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--mec-text);
+  margin: 0;
+  line-height: 1.3;
+}
+
+.mec-product-desc {
+  font-size: 13px;
+  color: var(--mec-muted);
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* ---- Controle de quantidade ---- */
+.mec-quantity-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.mec-qty-label {
+  font-size: 12px;
+  color: var(--mec-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.mec-qty-control {
+  display: flex;
+  align-items: center;
+  background: var(--mec-surface2);
+  border: 1px solid var(--mec-border);
+  border-radius: var(--mec-radius-sm);
+  overflow: hidden;
+}
+.mec-qty-btn {
+  width: 36px;
+  height: 36px;
+  background: none;
+  border: none;
+  color: var(--mec-text);
+  font-size: 18px;
+  cursor: pointer;
+  transition: background var(--mec-transition), color var(--mec-transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+.mec-qty-btn:hover { background: var(--mec-accent); color: #fff; }
+.mec-qty-input {
+  width: 48px;
+  height: 36px;
+  background: none;
+  border: none;
+  color: var(--mec-text);
+  font-size: 15px;
+  font-weight: 600;
+  text-align: center;
+  -moz-appearance: textfield;
+}
+.mec-qty-input::-webkit-outer-spin-button,
+.mec-qty-input::-webkit-inner-spin-button { -webkit-appearance: none; }
+
+/* ---- Preços ---- */
+.mec-price-row {
+  display: flex;
+  gap: 16px;
+}
+.mec-price-unit,
+.mec-price-total {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.mec-price-label {
+  font-size: 11px;
+  color: var(--mec-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.mec-price-value,
+.mec-total-value {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--mec-text);
+}
+.mec-total-value { color: var(--mec-accent-l); }
+
+/* ---- Badges de faixa de preço ---- */
+.mec-tiers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.mec-tier-badge {
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 20px;
+  background: rgba(255,111,0,0.1);
+  color: var(--mec-accent-l);
+  border: 1px solid rgba(255,111,0,0.2);
+  transition: background var(--mec-transition);
+}
+.mec-tier-badge.active {
+  background: rgba(255,111,0,0.25);
+  border-color: var(--mec-accent);
+}
+
+/* ---- Botão comprar ---- */
+.mec-btn-comprar {
+  display: block;
+  width: 100%;
+  padding: 13px 20px;
+  background: var(--mec-accent);
+  color: #fff !important;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+  border-radius: var(--mec-radius-sm);
+  border: none;
+  cursor: pointer;
+  text-decoration: none !important;
+  transition: background var(--mec-transition), transform var(--mec-transition);
+  margin-top: auto;
+  letter-spacing: 0.03em;
+}
+.mec-btn-comprar:hover {
+  background: var(--mec-accent-l);
+  transform: translateY(-1px);
+}
+.mec-btn-comprar:active { transform: scale(0.98); }
+
+.mec-btn-secondary {
+  display: inline-block;
+  padding: 11px 20px;
+  background: transparent;
+  color: var(--mec-text) !important;
+  font-size: 14px;
+  font-weight: 500;
+  text-align: center;
+  border-radius: var(--mec-radius-sm);
+  border: 1px solid var(--mec-border);
+  text-decoration: none !important;
+  transition: border-color var(--mec-transition);
+}
+.mec-btn-secondary:hover { border-color: var(--mec-accent); }
+
+/* ---- Área do cliente ---- */
+.mec-customer-area {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 32px 0;
+}
+.mec-customer-header { margin-bottom: 28px; }
+.mec-customer-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--mec-text);
+  margin: 0 0 4px;
+}
+.mec-customer-sub { font-size: 14px; color: var(--mec-muted); margin: 0; }
+
+.mec-orders-list { display: flex; flex-direction: column; gap: 16px; }
+
+.mec-order-card {
+  background: var(--mec-surface);
+  border: 1px solid var(--mec-border);
+  border-radius: var(--mec-radius);
+  overflow: hidden;
+}
+
+.mec-order-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--mec-border);
+}
+.mec-order-meta { display: flex; align-items: center; gap: 12px; }
+.mec-order-num { font-size: 14px; font-weight: 600; color: var(--mec-text); }
+.mec-order-date { font-size: 13px; color: var(--mec-muted); }
+
+/* Status badges */
+.mec-status-badge {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 20px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.mec-status--pending    { background: rgba(255,111,0,0.15);  color: var(--mec-accent-l); }
+.mec-status--hold       { background: rgba(255,200,0,0.15);  color: #FFCC00; }
+.mec-status--processing { background: rgba(55,138,221,0.15); color: #378ADD; }
+.mec-status--completed  { background: rgba(29,158,117,0.15); color: var(--mec-success); }
+.mec-status--cancelled  { background: rgba(226,75,74,0.15);  color: var(--mec-danger); }
+
+.mec-order-items {
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.mec-order-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.mec-order-item-img {
+  width: 48px;
+  height: 48px;
+  object-fit: cover;
+  border-radius: var(--mec-radius-sm);
+  border: 1px solid var(--mec-border);
+}
+.mec-order-item-info { display: flex; flex-direction: column; gap: 2px; }
+.mec-order-item-name { font-size: 13px; font-weight: 500; color: var(--mec-text); }
+.mec-order-item-qty  { font-size: 12px; color: var(--mec-muted); }
+
+.mec-order-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+  border-top: 1px solid var(--mec-border);
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.mec-order-total { font-size: 16px; font-weight: 700; color: var(--mec-accent-l); }
+
+/* ---- Rastreamento ---- */
+.mec-btn-track {
+  background: var(--mec-surface2);
+  border: 1px solid var(--mec-border);
+  border-radius: var(--mec-radius-sm);
+  color: var(--mec-text);
+  font-size: 13px;
+  padding: 8px 14px;
+  cursor: pointer;
+  transition: border-color var(--mec-transition), background var(--mec-transition);
+}
+.mec-btn-track:hover { border-color: var(--mec-accent); background: rgba(255,111,0,0.07); }
+
+.mec-tracking-result {
+  margin-top: 12px;
+  border: 1px solid var(--mec-border);
+  border-radius: var(--mec-radius-sm);
+  overflow: hidden;
+}
+.mec-track-event {
+  display: flex;
+  gap: 14px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--mec-border);
+  align-items: flex-start;
+}
+.mec-track-event:last-child { border-bottom: none; }
+.mec-track-date { font-size: 12px; color: var(--mec-muted); min-width: 80px; white-space: nowrap; }
+.mec-track-status { font-size: 13px; color: var(--mec-text); line-height: 1.5; }
+.mec-track-local { font-size: 12px; color: var(--mec-muted); }
+.mec-track-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--mec-muted);
+  margin-top: 4px;
+  flex-shrink: 0;
+}
+.mec-track-event:first-child .mec-track-dot { background: var(--mec-accent); }
+
+.mec-no-track { font-size: 13px; color: var(--mec-muted); }
+
+/* ---- Login required ---- */
+.mec-login-required { text-align: center; padding: 64px 20px; }
+.mec-login-box {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  background: var(--mec-surface);
+  border: 1px solid var(--mec-border);
+  border-radius: var(--mec-radius);
+  padding: 40px 48px;
+  max-width: 360px;
+}
+.mec-login-box h2 { color: var(--mec-text); font-size: 20px; margin: 0; }
+.mec-login-box p  { color: var(--mec-muted); font-size: 14px; margin: 0; }
+
+.mec-empty { color: var(--mec-muted); font-size: 14px; text-align: center; padding: 40px; }
+.mec-empty-orders { text-align: center; padding: 40px; }
+.mec-empty-orders p { color: var(--mec-muted); margin-bottom: 16px; }
